@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "610896394023",
+    "project_id": "projetomedhora",
+    "storage_bucket": "projetomedhora.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:610896394023:android:1b5510a27e184ab5b89b02",
+        "android_client_info": {
+          "package_name": "com.example.carlos"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAISxExOmC0hCjPNJfCRQxTnm78CMAnna4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
