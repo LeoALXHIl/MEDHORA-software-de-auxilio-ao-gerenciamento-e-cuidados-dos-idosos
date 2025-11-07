@@ -1,19 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../controllers/medicamento_controller.dart';
+import '../controllers/auth_controller.dart';
 import '../models/historico.dart';
 
 class HistoricoView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final medicamentoController = Provider.of<MedicamentoController>(context);
+    final authController = Provider.of<AuthController>(context);
+    final userId = authController.currentUser?.uid ?? '';
 
     return Scaffold(
       appBar: AppBar(title: Text('Histórico de Medicamentos')),
       body: StreamBuilder<List<Historico>>(
-        stream: medicamentoController.getHistorico(
-          'usuarioId',
-        ), // Substituir pelo ID real
+        stream: medicamentoController.getHistorico(userId),
         builder: (context, snapshot) {
           if (snapshot.hasData) {
             final historico = snapshot.data!;

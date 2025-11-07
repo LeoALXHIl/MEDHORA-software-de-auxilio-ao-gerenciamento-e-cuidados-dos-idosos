@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../controllers/medicamento_controller.dart';
+import '../controllers/auth_controller.dart';
 import '../models/medicamento.dart';
 
 class MedicamentoView extends StatefulWidget {
@@ -18,6 +19,8 @@ class _MedicamentoViewState extends State<MedicamentoView> {
   @override
   Widget build(BuildContext context) {
     final medicamentoController = Provider.of<MedicamentoController>(context);
+    final authController = Provider.of<AuthController>(context);
+    final userId = authController.currentUser?.uid ?? '';
 
     return Scaffold(
       appBar: AppBar(title: Text('Adicionar Medicamento')),
@@ -57,6 +60,7 @@ class _MedicamentoViewState extends State<MedicamentoView> {
                   horario: _horarioController.text,
                   frequencia: _frequenciaController.text,
                   observacoes: _observacoesController.text,
+                  usuarioId: userId,
                 );
                 await medicamentoController.adicionarMedicamento(med);
                 Navigator.pop(context);

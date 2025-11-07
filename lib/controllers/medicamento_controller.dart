@@ -36,14 +36,14 @@ class MedicamentoController with ChangeNotifier {
         );
   }
 
-  Future<void> marcarComoTomado(String id) async {
+  Future<void> marcarComoTomado(String id, String usuarioId) async {
     await atualizarMedicamento(id, {'tomado': true});
 
     // Registrar no histórico
     Historico historico = Historico(
       id: DateTime.now().millisecondsSinceEpoch.toString(),
       medicamentoId: id,
-      usuarioId: '', // Preencher com o ID do usuário atual
+      usuarioId: usuarioId,
       dataHora: DateTime.now(),
       tomado: true,
     );

@@ -214,7 +214,7 @@ class DashboardView extends StatelessWidget {
                                   )
                                 : ElevatedButton(
                                     onPressed: () => medicamentoController
-                                        .marcarComoTomado(med.id),
+                                        .marcarComoTomado(med.id, userId),
                                     style: ElevatedButton.styleFrom(
                                       backgroundColor: Colors.blue.shade600,
                                       foregroundColor: Colors.white,
@@ -236,7 +236,7 @@ class DashboardView extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(20.0),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: Theme.of(context).cardColor,
                 borderRadius: BorderRadius.only(
                   topLeft: Radius.circular(30),
                   topRight: Radius.circular(30),
@@ -249,32 +249,34 @@ class DashboardView extends StatelessWidget {
                   ),
                 ],
               ),
-              child: Row(
+              child: Column(
                 children: [
-                  Expanded(
-                    child: ElevatedButton.icon(
-                      onPressed: () =>
-                          Navigator.pushNamed(context, '/medicamento'),
-                      icon: Icon(Icons.add),
-                      label: Text('Adicionar Medicamento'),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.blue.shade600,
-                        foregroundColor: Colors.white,
-                        padding: EdgeInsets.symmetric(vertical: 16),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: ElevatedButton.icon(
+                          onPressed: () =>
+                              Navigator.pushNamed(context, '/medicamento'),
+                          icon: Icon(Icons.add),
+                          label: Text('Adicionar Medicamento'),
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.blue.shade600,
+                            foregroundColor: Colors.white,
+                            padding: EdgeInsets.symmetric(vertical: 16),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            elevation: 3,
+                          ),
                         ),
-                        elevation: 3,
                       ),
-                    ),
-                  ),
-                  SizedBox(width: 16),
+                      SizedBox(width: 16),
                   Expanded(
                     child: OutlinedButton.icon(
                       onPressed: () =>
-                          Navigator.pushNamed(context, '/historico'),
-                      icon: Icon(Icons.history),
-                      label: Text('Ver Histórico'),
+                          Navigator.pushNamed(context, '/reports'),
+                      icon: Icon(Icons.bar_chart),
+                      label: Text('Relatórios'),
                       style: OutlinedButton.styleFrom(
                         side: BorderSide(color: Colors.blue.shade600),
                         foregroundColor: Colors.blue.shade600,
@@ -282,6 +284,27 @@ class DashboardView extends StatelessWidget {
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
                         ),
+                      ),
+                    ),
+                  ),
+                    ],
+                  ),
+                  SizedBox(height: 16),
+                  // Botão de emergência
+                  SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton.icon(
+                      onPressed: () => Navigator.pushNamed(context, '/emergency'),
+                      icon: Icon(Icons.emergency),
+                      label: Text('EMERGÊNCIA'),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.red.shade600,
+                        foregroundColor: Colors.white,
+                        padding: EdgeInsets.symmetric(vertical: 16),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        elevation: 3,
                       ),
                     ),
                   ),

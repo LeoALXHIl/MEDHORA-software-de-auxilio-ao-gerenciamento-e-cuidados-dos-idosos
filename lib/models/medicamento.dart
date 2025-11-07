@@ -6,6 +6,7 @@ class Medicamento {
   final String frequencia;
   final String observacoes;
   final bool tomado;
+  final String usuarioId;
 
   Medicamento({
     required this.id,
@@ -15,6 +16,7 @@ class Medicamento {
     required this.frequencia,
     this.observacoes = '',
     this.tomado = false,
+    required this.usuarioId,
   });
 
   factory Medicamento.fromMap(Map<String, dynamic> map) {
@@ -26,6 +28,7 @@ class Medicamento {
       frequencia: map['frequencia'] ?? '',
       observacoes: map['observacoes'] ?? '',
       tomado: map['tomado'] ?? false,
+      usuarioId: map['usuarioId'] ?? '',
     );
   }
 
@@ -38,6 +41,7 @@ class Medicamento {
       'frequencia': frequencia,
       'observacoes': observacoes,
       'tomado': tomado,
+      'usuarioId': usuarioId,
     };
   }
 }
