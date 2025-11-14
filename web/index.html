@@ -31,8 +31,42 @@
 
   <title>medhora</title>
   <link rel="manifest" href="manifest.json">
+  <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-messaging-compat.js"></script>
 </head>
 <body>
+  <script>
+    // Your web app's Firebase configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyBs42t5JX16vNfMItIbbJwOJdNYk67ebaM",
+      authDomain: "projetomedhora.firebaseapp.com",
+      projectId: "projetomedhora",
+      storageBucket: "projetomedhora.firebasestorage.app",
+      messagingSenderId: "610896394023",
+      appId: "1:610896394023:web:46b29789dc648f53b89b02"
+    };
+
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+
+    // Initialize Firebase Messaging
+    const messaging = firebase.messaging();
+
+    // Request permission and get token
+    Notification.requestPermission().then((permission) => {
+      if (permission === 'granted') {
+        console.log('Notification permission granted.');
+        return messaging.getToken();
+      }
+    }).then((token) => {
+      if (token) {
+        console.log('FCM Token:', token);
+        // Send token to your server or store it as needed
+      }
+    }).catch((err) => {
+      console.log('Unable to get permission to notify.', err);
+    });
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

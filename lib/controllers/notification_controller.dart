@@ -27,13 +27,18 @@ class NotificationController {
     FirebaseMessaging.onMessage.listen(_handleForegroundMessage);
     FirebaseMessaging.onMessageOpenedApp.listen(_handleBackgroundMessage);
 
-    // Obter token FCM
-    String? token = await _firebaseMessaging.getToken();
-    print('FCM Token: $token');
+    // Obter token FCM com tratamento de erro
+    try {
+      String? token = await _firebaseMessaging.getToken();
+      print('FCM Token: $token');
 
-    // Salvar token
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString('fcm_token', token ?? '');
+      // Salvar token
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString('fcm_token', token ?? '');
+    } catch (e) {
+      print('Erro ao obter token FCM: $e');
+      // Continuar sem token, notificações locais ainda funcionam
+    }
   }
 
   Future<void> _handleForegroundMessage(RemoteMessage message) async {

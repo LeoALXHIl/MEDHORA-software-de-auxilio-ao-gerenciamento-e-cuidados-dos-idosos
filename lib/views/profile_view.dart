@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:image_picker/image_picker.dart';
 import 'dart:io';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import '../controllers/auth_controller.dart';
 import '../models/usuario.dart';
 
@@ -22,7 +23,36 @@ class _ProfileViewState extends State<ProfileView> {
     super.initState();
     // Carregar dados do usuário atual
     final authController = Provider.of<AuthController>(context, listen: false);
-    // TODO: Implementar carregamento de dados do perfil
+    _loadUserProfile();
+  }
+
+  Future<void> _loadUserProfile() async {
+    final authController = Provider.of<AuthController>(context, listen: false);
+    final userId = authController.currentUser?.uid;
+    if (userId != null) {
+      // Carregar dados do Firestore
+      final userDoc = await FirebaseFirestore.instance.collection('usuarios').doc(userId).get();
+      if (userDoc.exists) {
+        final data = userDoc.data()!;
+        setState(() {
+          _nomeController.text = data['nome'] ?? '';
+          _idadeController.text = data['idade']?.toString() ?? '';
+          _contatoEmergenciaController.text = data['contatoEmergencia'] ?? '';
+        });
+      }
+    }
+  }
+
+  Future<void> _saveProfile() async {
+    final authController = Provider.of<AuthController>(context, listen: false);
+    final userId = authController.currentUser?.uid;
+    if (userId != null) {
+      await FirebaseFirestore.instance.collection('usuarios').doc(userId).update({
+        'nome': _nomeController.text,
+        'idade': int.tryParse(_idadeController.text) ?? 0,
+        'contatoEmergencia': _contatoEmergenciaController.text,
+      });
+    }
   }
 
   Future getImage() async {
@@ -45,8 +75,8 @@ class _ProfileViewState extends State<ProfileView> {
         actions: [
           IconButton(
             icon: Icon(Icons.save),
-            onPressed: () {
-              // Salvar alterações
+            onPressed: () async {
+              await _saveProfile();
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(content: Text('Perfil salvo com sucesso!')),
               );
@@ -137,7 +167,7 @@ class _ProfileViewState extends State<ProfileView> {
                     ),
                     SizedBox(height: 8),
                     Text('Email: ${authController.currentUser?.email ?? 'N/A'}'),
-                    Text('Tipo: Idoso'), // TODO: Carregar do banco
+                    Text('Tipo: ${authController.currentUser != null ? 'Idoso' : 'N/A'}'),
                   ],
                 ),
               ),

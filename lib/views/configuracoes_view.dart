@@ -1,10 +1,39 @@
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../controllers/auth_controller.dart';
 import '../controllers/theme_controller.dart';
 
-class ConfiguracoesView extends StatelessWidget {
+class ConfiguracoesView extends StatefulWidget {
+  @override
+  _ConfiguracoesViewState createState() => _ConfiguracoesViewState();
+}
+
+class _ConfiguracoesViewState extends State<ConfiguracoesView> {
+  bool _voiceRemindersEnabled = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadVoiceRemindersSetting();
+  }
+
+  Future<void> _loadVoiceRemindersSetting() async {
+    final prefs = await SharedPreferences.getInstance();
+    setState(() {
+      _voiceRemindersEnabled = prefs.getBool('voice_reminders_enabled') ?? true;
+    });
+  }
+
+  Future<void> _toggleVoiceReminders(bool value) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('voice_reminders_enabled', value);
+    setState(() {
+      _voiceRemindersEnabled = value;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final authController = Provider.of<AuthController>(context);
@@ -34,12 +63,7 @@ class ConfiguracoesView extends StatelessWidget {
             leading: Icon(Icons.notifications),
             title: Text('Notificações'),
             subtitle: Text('Configurar lembretes'),
-            onTap: () {
-              // Configurar notificações
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text('Funcionalidade em desenvolvimento')),
-              );
-            },
+            onTap: () => Navigator.pushNamed(context, '/notifications'),
           ),
           SwitchListTile(
             secondary: Icon(Icons.palette),
@@ -52,13 +76,8 @@ class ConfiguracoesView extends StatelessWidget {
             secondary: Icon(Icons.volume_up),
             title: Text('Lembretes por Voz'),
             subtitle: Text('Falar lembretes de medicamentos'),
-            value: true, // TODO: Conectar com SharedPreferences
-            onChanged: (value) {
-              // TODO: Implementar toggle de lembretes por voz
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text('Funcionalidade em desenvolvimento')),
-              );
-            },
+            value: _voiceRemindersEnabled,
+            onChanged: (value) => _toggleVoiceReminders(value),
           ),
           ListTile(
             leading: Icon(Icons.language),

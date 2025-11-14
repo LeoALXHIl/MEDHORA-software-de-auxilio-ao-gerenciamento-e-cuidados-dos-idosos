@@ -17,6 +17,7 @@ import 'views/configuracoes_view.dart';
 import 'views/profile_view.dart';
 import 'views/emergency_view.dart';
 import 'views/reports_view.dart';
+import 'views/notifications_view.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -26,10 +27,18 @@ void main() async {
   final notificationController = NotificationController();
   await notificationController.initialize();
 
-  runApp(MyApp());
+  // Inicializar dispenser controller
+  final dispenserController = DispenserController();
+  dispenserController.conectarMQTT();
+
+  runApp(MyApp(notificationController));
 }
 
 class MyApp extends StatelessWidget {
+  final NotificationController notificationController;
+
+  MyApp(this.notificationController);
+
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
@@ -38,6 +47,7 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => MedicamentoController()),
         ChangeNotifierProvider(create: (_) => DispenserController()),
         ChangeNotifierProvider(create: (_) => ThemeController()),
+        Provider.value(value: notificationController),
       ],
       child: Consumer<ThemeController>(
         builder: (context, themeController, child) {
@@ -54,6 +64,7 @@ class MyApp extends StatelessWidget {
           '/profile': (context) => ProfileView(),
           '/emergency': (context) => EmergencyView(),
           '/reports': (context) => ReportsView(),
+          '/notifications': (context) => NotificationsView(),
         },
           );
         },
